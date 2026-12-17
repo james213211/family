@@ -98,10 +98,11 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 400px;min-height:0}
 .bar.on .col{background:linear-gradient(180deg,#a58bff,#7c5cff)}
 .bar .d{font-size:12px;font-weight:700}
 .bar.on .d{color:var(--accent)}
-.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
 .quick button{border:none;border-radius:12px;padding:11px 0;font-weight:900;font-size:16px;background:linear-gradient(135deg,#ffe27a,#ffbe0b);color:#4a3600;box-shadow:0 2px 0 #d99a00}
 .quick button:active{transform:translateY(2px);box-shadow:none}
 .quick button.minus{background:var(--chip);color:var(--ink);box-shadow:0 2px 0 var(--line)}
+.beyNote{display:flex;flex-direction:column;gap:2px;background:linear-gradient(135deg,#e3f2ff,#efe6ff);color:#2c2a5a;border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:13px}.beyNote b{font-size:15px}[data-theme="dark"] .beyNote{background:linear-gradient(135deg,#1d2f4a,#2d2350);color:#dfe4ff}.card .num small{font-size:14px;font-weight:700;margin-left:2px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .tags button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 10px;font-size:13px}
 .tags button.on{background:#fff1c2;border-color:#ffc300;color:#5a4300;font-weight:700}
@@ -140,7 +141,7 @@ h4{margin:14px 0 8px;font-size:14px;display:flex;justify-content:space-between;a
 <div id="app">
 <header>
  <div class="brand">🏰 家庭城堡 <small>JAMES・EUNICE・BiBi 的每週冒險</small></div>
- <button class="scoreBadge" id="scoreBadge" title="打開 BiBi 每日加分區">⭐ BiBi 今日 <b id="badgeDay">0</b> <span class="hideS">・本週</span><span class="hideS"><b id="badgeWeek">0</b></span></button>
+ <button class="scoreBadge" id="scoreBadge" title="打開 BiBi 戰鬥陀螺時間">🌀 BiBi <span class="hideS">陀螺時間：</span>今日 <b id="badgeDay">0</b> 分鐘<span class="hideS">｜本週 <b id="badgeWeek">0</b> 分鐘</span></button>
  <div class="spacer"></div>
  <div class="seg" id="todSeg">
   <button data-tod="dawn">🌅<span class="lb"> 清晨</span></button><button data-tod="day">☀️<span class="lb"> 白天</span></button><button data-tod="dusk">🌇<span class="lb"> 黃昏</span></button><button data-tod="night">🌙<span class="lb"> 夜晚</span></button>
@@ -173,7 +174,7 @@ h4{margin:14px 0 8px;font-size:14px;display:flex;justify-content:space-between;a
  <aside id="panel">
   <div class="tabs">
    <button class="tab on" data-tab="sched">📅 每週排程</button>
-   <button class="tab" data-tab="bonus">⭐ BiBi 每日加分區</button>
+   <button class="tab" data-tab="bonus">🌀 BiBi 戰鬥陀螺時間</button>
    <button id="drawerBtn" title="收合">▾</button>
   </div>
   <div class="panelBody">
@@ -195,31 +196,32 @@ h4{margin:14px 0 8px;font-size:14px;display:flex;justify-content:space-between;a
     </div>
    </section>
    <section id="tab-bonus" hidden>
+    <div class="beyNote"><b>🌀 BiBi 戰鬥陀螺時間</b><span>1 分 ＝ 1 分鐘玩戰鬥陀螺的時間</span></div>
     <div class="dayPills" id="dayPillsB"></div>
     <div class="scoreCards">
-     <div class="card big"><div class="lbl" id="dayScoreLbl">當日分數</div><div class="num" id="dayScore">0</div></div>
-     <div class="card"><div class="lbl">本週總分（一～日）</div><div class="num" id="weekScore">0</div></div>
+     <div class="card big"><div class="lbl" id="dayScoreLbl">當日陀螺時間</div><div class="num" id="dayScore">0</div></div>
+     <div class="card"><div class="lbl">本週總計（一～日）</div><div class="num" id="weekScore">0</div></div>
     </div>
     <div class="bars" id="bars"></div>
     <div class="sub" id="addToLbl"></div>
     <div class="quick" id="quick">
-     <button data-pts="1">＋1 分</button><button data-pts="2">＋2 分</button><button data-pts="5">＋5 分</button><button data-pts="-1" class="minus">－1 分</button>
+     <button data-pts="1">＋1 分鐘</button><button data-pts="2">＋2 分鐘</button><button data-pts="5">＋5 分鐘</button><button data-pts="10">＋10 分鐘</button><button data-pts="-1" class="minus">－1 分鐘</button><button data-pts="-5" class="minus">－5 分鐘</button>
     </div>
     <div class="tags" id="tags"></div>
     <div class="customRow">
      <input id="reason" placeholder="自訂原因（例如：自己穿鞋）" maxlength="30">
-     <input id="ptsIn" type="number" value="3" step="1" min="-20" max="50" aria-label="分數">
-     <button class="btn primary" id="addCustom" type="button">加分</button>
+     <input id="ptsIn" type="number" value="3" step="1" min="-20" max="50" aria-label="分鐘數">
+     <button class="btn primary" id="addCustom" type="button">加時間</button>
     </div>
     <h4><span id="logTitle">今日紀錄</span><span class="sub" style="margin:0" id="logCount"></span></h4>
     <ul class="logs" id="logList"></ul>
     <div class="reward">
-     <b>🎁 本週獎勵目標</b>
-     <div class="row"><input id="rewardName" placeholder="獎勵名稱" maxlength="30"><input id="rewardTarget" type="number" min="1" max="999" aria-label="目標分數"></div>
+     <b>🏆 本週陀螺目標（分鐘）</b>
+     <div class="row"><input id="rewardName" placeholder="獎勵名稱" maxlength="30"><input id="rewardTarget" type="number" min="1" max="999" aria-label="目標分鐘數"></div>
      <div class="prog" id="prog"><i id="progBar" style="width:0"></i></div>
      <div class="rtext" id="rewardText"></div>
     </div>
-    <div class="tools"><button class="btn danger" id="resetWeek">🗓️ 新的一週：清空分數</button></div>
+    <div class="tools"><button class="btn danger" id="resetWeek">🗓️ 新的一週：清空陀螺時間</button></div>
    </section>
   </div>
   <div class="pfoot"><span>💾 自動儲存在這台裝置的瀏覽器</span><span>離線可用・單一檔案</span></div>
@@ -249,7 +251,7 @@ var ZMAP={};ZONES.forEach(function(z){ZMAP[z.id]=z;});
 var START_ZONE={JAMES:'hall',EUNICE:'dining',BiBi:'garden'};
 var OFF={JAMES:-2.0,EUNICE:0,BiBi:2.0};
 var LIM=18.5;
-var PRESETS=['認真完成事情','主動幫忙','自己收玩具','乖乖吃飯','準時睡覺'];
+var PRESETS=['認真完成事情','主動幫忙','自己收玩具','乖乖吃飯','準時睡覺','玩戰鬥陀螺'];
 
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -303,7 +305,7 @@ function starterTasks(){
 }
 function sortTasks(a){a.sort(function(x,y){var tx=x.time||'99:99',ty=y.time||'99:99';return tx<ty?-1:tx>ty?1:0;});return a;}
 function defaultPos(){var p={};MEMBERS.forEach(function(m){var z=ZMAP[START_ZONE[m]];p[m]={x:z.ax+OFF[m],z:z.az};});return p;}
-function defaultState(){return {v:1,tasks:starterTasks(),pos:defaultPos(),points:emptyWeek(),reward:{name:'週末去動物園 🦁',target:20},theme:'light',tod:'day'};}
+function defaultState(){return {v:1,tasks:starterTasks(),pos:defaultPos(),points:emptyWeek(),reward:{name:'週末戰鬥陀螺大賽 🌀',target:30},theme:'light',tod:'day'};}
 function normalize(s){
  var d=defaultState();
  if(!s||typeof s!=='object')return d;
@@ -586,7 +588,7 @@ function groundEllipse(x,z,r,fill,stroke,lw){var pts=[];for(var i=0;i<20;i++){va
 function star5(x,y,r,col){ctx.beginPath();for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*0.45:r;ctx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr);}ctx.closePath();ctx.fillStyle=col;ctx.fill();}
 function burstAt(m,pts){var c=MEM[m],info=MINFO[m];var y=info.h+0.6;var cols=pts>0?['#ffd23f','#ffb703','#ff8fab','#7c5cff','#5ed3b5','#ffffff']:['#9aa0ae','#c9ccd6'];var n=pts>0?Math.min(70,18+pts*8):10;
  for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,u=Math.random()*0.9+0.1,sp=3+Math.random()*5;particles.push({x:c.x,y:y,z:c.z,vx:Math.cos(a)*sp*u,vy:2+Math.random()*7,vz:Math.sin(a)*sp*u,life:1.2+Math.random()*0.8,t:0,col:cols[i%cols.length],sz:0.18+Math.random()*0.22});}
- floaters.push({m:m,y:y+0.4,t:0,text:(pts>0?'+'+pts:String(pts))+' ⭐',neg:pts<0});c.bounce=1;}
+ floaters.push({m:m,y:y+0.4,t:0,text:(pts>0?'+'+pts:String(pts))+' 分鐘 🌀',neg:pts<0});c.bounce=1;}
 
 /* ---------- sky ---------- */
 var STARS=[];for(var si=0;si<160;si++)STARS.push({a:Math.random()*Math.PI*2,h:Math.random(),s:Math.random()*1.4+0.4,p:Math.random()*6});
@@ -657,7 +659,7 @@ function render(t){
  order.forEach(function(id){var m=MEM[id];if(!m.scr)return;var bt=m.bounce>0?Math.abs(Math.sin((1-m.bounce)*Math.PI*3)*m.bounce)*0.5*m.scr.s:0;var bx=m.scr.x,by=m.scr.top-14-bt;ctx.font='800 12px "Segoe UI","PingFang TC",sans-serif';var w=ctx.measureText(id).width+16,h=20;
   if(selMember===id){ctx.shadowColor=MINFO[id].color;ctx.shadowBlur=12;}
   roundRect(bx-w/2,by-h/2,w,h,10);ctx.fillStyle=MINFO[id].color;ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke();ctx.fillStyle='#fff';ctx.fillText(id,bx,by+0.5);
-  if(id==='BiBi'){var sc=dayTotal(todayIdx());if(sc!==0){ctx.font='800 11px sans-serif';var t2='⭐'+sc;var w2=ctx.measureText(t2).width+10;roundRect(bx+w/2-4,by-h/2-8,w2,16,8);ctx.fillStyle='#fff3c4';ctx.fill();ctx.strokeStyle='#ffc300';ctx.lineWidth=1;ctx.stroke();ctx.fillStyle='#6b4f00';ctx.fillText(t2,bx+w/2-4+w2/2,by-h/2);}}});
+  if(id==='BiBi'){var sc=dayTotal(todayIdx());if(sc!==0){ctx.font='800 11px sans-serif';var t2='🌀'+sc+'分';var w2=ctx.measureText(t2).width+10;roundRect(bx+w/2-4,by-h/2-8,w2,16,8);ctx.fillStyle='#fff3c4';ctx.fill();ctx.strokeStyle='#ffc300';ctx.lineWidth=1;ctx.stroke();ctx.fillStyle='#6b4f00';ctx.fillText(t2,bx+w/2-4+w2/2,by-h/2);}}});
  /* floaters */
  floaters.forEach(function(fl){var m=MEM[fl.m];var p=project(m.x,fl.y+fl.t*2.2,m.z);if(!p)return;var a=Math.max(0,1-fl.t/1.8);var sc2=1+Math.min(0.4,fl.t*1.5);ctx.globalAlpha=a;ctx.font='900 '+Math.round(24*sc2)+'px "Segoe UI","PingFang TC",sans-serif';ctx.lineWidth=5;ctx.strokeStyle=fl.neg?'#555':'#7c4a00';ctx.strokeText(fl.text,p.x,p.y);ctx.fillStyle=fl.neg?'#e9ecf2':'#ffd23f';ctx.fillText(fl.text,p.x,p.y);ctx.globalAlpha=1;});
 }
@@ -777,7 +779,7 @@ function renderTasks(){
 }
 function findTask(id){var a=S.tasks[selDay];for(var i=0;i<a.length;i++)if(a[i].id===id)return {a:a,i:i,t:a[i]};return null;}
 $('taskList').addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var li=b.closest('[data-id]');if(!li)return;var f=findTask(li.getAttribute('data-id'));if(!f)return;var act=b.getAttribute('data-act');
- if(act==='done'){f.t.done=b.checked;save();renderTasks();if(f.t.done){if(f.t.member==='BiBi')toast('👏 BiBi 完成「'+f.t.title+'」！','＋1 ⭐ 給 BiBi',function(){addPoints(1,'完成：'+f.t.title);});else toast('✅ '+f.t.member+' 完成「'+f.t.title+'」');}return;}
+ if(act==='done'){f.t.done=b.checked;save();renderTasks();if(f.t.done){if(f.t.member==='BiBi')toast('👏 BiBi 完成「'+f.t.title+'」！加陀螺時間？','+5 分鐘 🌀',function(){addPoints(5,'完成：'+f.t.title);});else toast('✅ '+f.t.member+' 完成「'+f.t.title+'」');}return;}
  if(act==='go'){moveTo(f.t.member,f.t.zone);renderTasks();return;}
  if(act==='edit'){editingId=f.t.id;renderTasks();return;}
  if(act==='cancel'){editingId=null;renderTasks();return;}
@@ -795,25 +797,25 @@ $('clearDay').onclick=function(){if(confirm('確定清空星期'+DAYS[selDay]+'�
 /* ---------- BiBi points ---------- */
 function dayTotal(d){var a=S.points[d]||[],s=0;for(var i=0;i<a.length;i++)s+=a[i].pts;return s;}
 function weekTotal(){var s=0;for(var d=0;d<7;d++)s+=dayTotal(d);return s;}
-function addPoints(pts,reason){pts=Math.round(Number(pts));if(!isFinite(pts)||pts===0){toast('分數要是不為 0 的整數');return;}var before=weekTotal();var r=(reason||'').trim()||(pts>0?'努力完成事情':'扣分');S.points[selDay].push({id:uid(),pts:pts,reason:r.slice(0,40),ts:Date.now()});save();renderBonus();renderBadge();burstAt('BiBi',pts);var after=weekTotal(),tg=S.reward.target;if(before<tg&&after>=tg){setTimeout(function(){burstAt('BiBi',10);},350);toast('🎉 BiBi 達成本週目標 '+tg+' 分！可以兌換：'+S.reward.name);}else toast((pts>0?'⭐ BiBi +'+pts+' 分：':'BiBi '+pts+' 分：')+r);}
+function addPoints(pts,reason){pts=Math.round(Number(pts));if(!isFinite(pts)||pts===0){toast('分鐘數要是不為 0 的整數');return;}var before=weekTotal();var r=(reason||'').trim()||(pts>0?'努力完成事情':'玩戰鬥陀螺');S.points[selDay].push({id:uid(),pts:pts,reason:r.slice(0,40),ts:Date.now()});save();renderBonus();renderBadge();burstAt('BiBi',pts);var after=weekTotal(),tg=S.reward.target;if(before<tg&&after>=tg){setTimeout(function(){burstAt('BiBi',10);},350);toast('🎉 BiBi 達成本週目標 '+tg+' 分鐘！'+S.reward.name);}else toast((pts>0?'🌀 BiBi +'+pts+' 分鐘陀螺時間：':'🌀 BiBi 用掉 '+(-pts)+' 分鐘：')+r);}
 function renderBadge(){$('badgeDay').textContent=dayTotal(todayIdx());$('badgeWeek').textContent=weekTotal();}
 function fmtTime(ts){var d=new Date(ts);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
 function renderBonus(){
  var ds=dayTotal(selDay),wt=weekTotal();
- $('dayScoreLbl').textContent='星期'+DAYS[selDay]+(selDay===todayIdx()?'（今天）':'')+' 當日分數';
- $('dayScore').textContent=ds;$('weekScore').textContent=wt;
- $('addToLbl').textContent='加分到：星期'+DAYS[selDay]+'（點上面的日期可切換）';
+ $('dayScoreLbl').textContent='星期'+DAYS[selDay]+(selDay===todayIdx()?'（今天）':'')+' 陀螺時間';
+ $('dayScore').innerHTML=ds+'<small>分鐘</small>';$('weekScore').innerHTML=wt+'<small>分鐘</small>';
+ $('addToLbl').textContent='加時間到：星期'+DAYS[selDay]+'（點上面的日期可切換）';
  var mx=5;for(var d=0;d<7;d++)mx=Math.max(mx,dayTotal(d));
- var h='';for(d=0;d<7;d++){var v=dayTotal(d);h+='<button class="bar'+(d===selDay?' on':'')+'" data-day="'+d+'" title="星期'+DAYS[d]+'：'+v+' 分"><span class="v">'+(v>0?'⭐'+v:v)+'</span><span class="col" style="height:'+Math.max(4,Math.round(Math.max(0,v)/mx*70))+'px"></span><span class="d">'+DAYS[d]+'</span></button>';}
+ var h='';for(d=0;d<7;d++){var v=dayTotal(d);h+='<button class="bar'+(d===selDay?' on':'')+'" data-day="'+d+'" title="星期'+DAYS[d]+'：'+v+' 分鐘"><span class="v">'+v+'分</span><span class="col" style="height:'+Math.max(4,Math.round(Math.max(0,v)/mx*70))+'px"></span><span class="d">'+DAYS[d]+'</span></button>';}
  $('bars').innerHTML=h;
  $('tags').innerHTML=PRESETS.map(function(p){return '<button data-tag="'+esc(p)+'" class="'+(selTag===p?'on':'')+'">'+esc(p)+'</button>';}).join('');
  var logs=(S.points[selDay]||[]).slice().sort(function(a,b){return b.ts-a.ts;});
- $('logTitle').textContent='星期'+DAYS[selDay]+' 加分紀錄';$('logCount').textContent=logs.length+' 筆';
- $('logList').innerHTML=logs.length?logs.map(function(l){return '<li class="log" data-id="'+l.id+'"><span class="tm">'+fmtTime(l.ts)+'</span><span>'+esc(l.reason)+'</span><span class="pt'+(l.pts<0?' neg':'')+'">'+(l.pts>0?'+':'')+l.pts+'</span><button data-act="del" title="刪除這筆">↶ 刪除</button></li>';}).join(''):'<li class="empty">這天還沒有加分，BiBi 加油！💪</li>';
+ $('logTitle').textContent='星期'+DAYS[selDay]+' 陀螺時間紀錄';$('logCount').textContent=logs.length+' 筆';
+ $('logList').innerHTML=logs.length?logs.map(function(l){return '<li class="log" data-id="'+l.id+'"><span class="tm">'+fmtTime(l.ts)+'</span><span>'+esc(l.reason)+'</span><span class="pt'+(l.pts<0?' neg':'')+'">'+(l.pts>0?'+':'')+l.pts+' 分鐘</span><button data-act="del" title="刪除這筆">↶ 刪除</button></li>';}).join(''):'<li class="empty">這天還沒有陀螺時間，BiBi 加油！🌀</li>';
  if(document.activeElement!==$('rewardName'))$('rewardName').value=S.reward.name;
  if(document.activeElement!==$('rewardTarget'))$('rewardTarget').value=S.reward.target;
  var pct=Math.max(0,Math.min(100,wt/S.reward.target*100));$('progBar').style.width=pct+'%';$('prog').classList.toggle('done',wt>=S.reward.target);
- $('rewardText').textContent=wt>=S.reward.target?'🎉 已達成！可以兌換：'+S.reward.name:'本週 '+wt+' / '+S.reward.target+' 分・還差 '+(S.reward.target-wt)+' 分就能得到「'+S.reward.name+'」';
+ $('rewardText').textContent=wt>=S.reward.target?'🎉 已達成 '+S.reward.target+' 分鐘！'+S.reward.name:'本週總計 '+wt+' / '+S.reward.target+' 分鐘・還差 '+(S.reward.target-wt)+' 分鐘就能「'+S.reward.name+'」';
 }
 $('bars').addEventListener('click',function(e){var b=e.target.closest('[data-day]');if(b)setDay(+b.getAttribute('data-day'));});
 $('quick').addEventListener('click',function(e){var b=e.target.closest('[data-pts]');if(!b)return;var pts=+b.getAttribute('data-pts');var r=$('reason').value.trim()||selTag||'';addPoints(pts,r);});
@@ -825,7 +827,7 @@ $('ptsIn').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventD
 $('logList').addEventListener('click',function(e){var b=e.target.closest('[data-act="del"]');if(!b)return;var id=b.closest('[data-id]').getAttribute('data-id');var a=S.points[selDay];for(var i=0;i<a.length;i++)if(a[i].id===id){a.splice(i,1);break;}save();renderBonus();renderBadge();toast('↶ 已刪除這筆紀錄');});
 $('rewardName').addEventListener('input',function(){S.reward.name=this.value.slice(0,30)||'小獎勵';save();renderBonus();});
 $('rewardTarget').addEventListener('change',function(){var v=Math.max(1,Math.min(999,Math.round(+this.value)||20));S.reward.target=v;this.value=v;save();renderBonus();});
-$('resetWeek').onclick=function(){if(confirm('開始新的一週？一～日的 BiBi 分數紀錄都會清空（建議先匯出備份）。')){S.points=emptyWeek();save();renderBonus();renderBadge();toast('🗓️ 新的一週開始了，BiBi 加油！');}};
+$('resetWeek').onclick=function(){if(confirm('開始新的一週？一～日的 BiBi 陀螺時間紀錄都會清空（建議先匯出備份）。')){S.points=emptyWeek();save();renderBonus();renderBadge();toast('🗓️ 新的一週開始了，BiBi 加油！');}};
 $('scoreBadge').onclick=function(){setDay(todayIdx());setTab('bonus');panel.classList.remove('collapsed');};
 
 /* ---------- tabs / theme / tod / menu ---------- */
@@ -842,7 +844,7 @@ $('exportBtn').onclick=function(){var d=new Date();var name='family-castle-backu
 $('importBtn').onclick=function(){$('importFile').click();$('menu').hidden=true;};
 $('importFile').addEventListener('change',function(){var file=this.files&&this.files[0];if(!file)return;var rd=new FileReader();rd.onload=function(){try{var o=JSON.parse(rd.result);if(!o||typeof o!=='object'||!o.tasks)throw new Error('bad');if(!confirm('匯入這份備份會取代目前的資料，確定嗎？'))return;S=normalize(o);save();applyAll();toast('📥 已匯入還原備份');}catch(err){toast('⚠️ 這不是有效的城堡備份檔');}};rd.readAsText(file);this.value='';});
 $('homeBtn').onclick=function(){MEMBERS.forEach(function(id){moveTo(id,START_ZONE[id]);});selMember=null;renderChips();$('menu').hidden=true;};
-$('resetAllBtn').onclick=function(){$('menu').hidden=true;if(confirm('確定要重設全部資料？行程、分數和角色位置都會回到初始狀態。')){var th=S.theme;S=defaultState();S.theme=th;save();applyAll();toast('♻️ 已重設全部資料');}};
+$('resetAllBtn').onclick=function(){$('menu').hidden=true;if(confirm('確定要重設全部資料？行程、陀螺時間和角色位置都會回到初始狀態。')){var th=S.theme;S=defaultState();S.theme=th;save();applyAll();toast('♻️ 已重設全部資料');}};
 function applyAll(){MEMBERS.forEach(function(id){var p=S.pos[id],m=MEM[id];m.x=m.tx=p.x;m.z=m.tz=p.z;m.walking=false;m.zone=zoneAt(m.x,m.z,3.2);});applyTheme();renderTod();renderDays();renderFilters();renderChips();renderTasks();renderBonus();renderBadge();}
 document.addEventListener('keydown',function(e){if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;if(e.key==='Escape'){selMember=null;renderChips();renderTasks();}});
 
